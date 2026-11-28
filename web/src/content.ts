@@ -29,8 +29,12 @@ export const TEAM = [
 export const brandUrl = (file: string) =>
   `${import.meta.env.BASE_URL}brand/${file}`
 
-export const CREDITS =
-  "Built on the ImageNet-EEG dataset (Spampinato et al., 2017), the DreamDiffusion approach (Bai et al., 2023) and Stable Diffusion 1.5."
+// The "Built on" row of the first card.
+export const BUILT_ON = [
+  { kind: "Dataset", name: "ImageNet-EEG", source: "Spampinato et al., 2017" },
+  { kind: "Approach", name: "DreamDiffusion", source: "Bai et al., 2023" },
+  { kind: "Image model", name: "Stable Diffusion 1.5", source: "Rombach et al., 2022" },
+]
 
 // Model A128 (our best of A128, B and C) on its best test participant: participant 2, all 163
 // held-out recordings, 50 sampling steps; from summary.csv. Both test participants together
