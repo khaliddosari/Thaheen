@@ -12,17 +12,14 @@ export function HeroCard() {
       className="scroll-mt-20 [--card-spacing:--spacing(6)] sm:[--card-spacing:--spacing(10)]"
     >
       <CardContent className="flex flex-col items-center gap-5 text-center">
-        <div className="flex w-full flex-col items-center gap-3 border-b border-primary/15 pb-5">
+        <div className="flex w-full justify-center border-b border-primary/15 pb-5">
           <img
             src={brandUrl("ccis-logo.webp")}
-            alt="College of Computer and Information Sciences, Imam Mohammad Ibn Saud Islamic University"
+            alt={PROJECT.attribution}
             width={1440}
             height={304}
             className="h-auto w-full max-w-md"
           />
-          <p className="max-w-xl text-sm font-medium text-balance text-muted-foreground">
-            {PROJECT.attribution}
-          </p>
         </div>
 
         <h1>
