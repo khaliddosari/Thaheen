@@ -105,8 +105,8 @@ const STEPS: { title: string; text: string; visual: ReactNode }[] = [
 
 const FACTS = [
   { label: "Participants", value: "6" },
-  { label: "Object categories", value: "40" },
-  { label: "EEG channels", value: "128" },
+  { label: "Categories", value: "40" },
+  { label: "Channels", value: "128" },
 ]
 
 export function MethodCard() {
