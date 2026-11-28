@@ -71,7 +71,7 @@ export function SiteHeader() {
             key={item.id}
             href={`#${item.id}`}
             aria-current={active === item.id ? "location" : undefined}
-            className="rounded-full px-2.5 py-1.5 text-sm font-medium whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground aria-[current=location]:bg-primary/8 aria-[current=location]:text-primary sm:px-3.5"
+            className="rounded-full px-2.5 py-1.5 text-sm font-medium whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground aria-[current=location]:bg-primary/8 aria-[current=location]:text-primary max-[359px]:px-1.5 sm:px-3.5"
           >
             <span className="sm:hidden">{item.short}</span>
             <span className="hidden sm:inline">{item.label}</span>
