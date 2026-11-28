@@ -1,32 +1,91 @@
+import { useId, type ReactNode } from "react"
 import { cn } from "cn"
-import { ArrowDown, Database, Sparkles, Waypoints } from "lucide-react"
+import { ArrowDown } from "lucide-react"
 
 import { buttonVariants } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { brandUrl, BUILT_ON, PROJECT, TEAM } from "@/content"
-
-const BUILT_ON_ICONS = [Database, Waypoints, Sparkles]
 
 const PEOPLE = [
   ...TEAM.map((m) => ({ name: m.name, role: "Student", id: m.id })),
   { name: PROJECT.supervisor, role: "Supervisor", id: undefined },
 ]
 
-/** Three nodes on one link: the logo's network, as an ornament. */
-function NodesOrnament() {
-  const diamond = (x: number) =>
-    `M${x} 1L${x + 6} 7L${x} 13L${x - 6} 7Z`
+/** An EEG burst that settles into a straight trace; built once, in SVG units. */
+const EEG = (() => {
+  const w = 240
+  let d = ""
+  for (let x = 0; x <= w; x += 2) {
+    const decay = Math.pow(1 - x / w, 1.5)
+    const wave =
+      Math.sin(x * 0.23) * 7.4 +
+      Math.sin(x * 0.61 + 1.3) * 3.5 +
+      Math.sin(x * 0.07 + 0.4) * 4.6
+    d += `${x ? "L" : "M"}${x} ${(16 + decay * wave).toFixed(2)}`
+  }
+  return d
+})()
+
+/** Pixels that grow out of the line into a small field, as the image does in the poster. */
+const PIXELS = Array.from({ length: 10 }, (_, i) => {
+  const t = i / 9
+  const size = 2 + t * 8
+  const x = 4 + i * 13
+  const cells = [{ y: 16, o: 0.35 + 0.65 * t }]
+  if (i >= 5) cells.push({ y: 16 - 12, o: 0.15 + 0.5 * t }, { y: 16 + 12, o: 0.2 + 0.4 * t })
+  return cells.map((c) => ({ x, y: c.y, size: c.y === 16 ? size : size * 0.75, o: c.o, mix: Math.round(100 * t) }))
+}).flat()
+
+/** Divider: signal in, a clean line, pixels out. */
+function SignalRule() {
+  const fade = useId()
   return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 78 14"
-      className="h-3.5 w-19.5 text-chart-1"
-    >
-      <path d="M13 7H65" stroke="currentColor" strokeOpacity="0.35" />
-      <path d={diamond(7)} className="fill-chart-1" />
-      <path d={diamond(39)} className="fill-chart-3" />
-      <path d={diamond(71)} className="fill-chart-2" />
-    </svg>
+    <div aria-hidden="true" className="flex h-8 items-center">
+      <svg viewBox="0 0 240 32" className="h-8 w-36 shrink-0 overflow-visible sm:w-60">
+        <defs>
+          <linearGradient id={fade} x1="0" x2="1" y1="0" y2="0">
+            <stop offset="0" stopColor="var(--color-chart-1)" stopOpacity="0" />
+            <stop offset="0.2" stopColor="var(--color-chart-1)" stopOpacity="0.9" />
+            <stop offset="1" stopColor="var(--color-primary)" stopOpacity="0.2" />
+          </linearGradient>
+        </defs>
+        <path d={EEG} fill="none" stroke={`url(#${fade})`} strokeWidth="1.4" strokeLinejoin="round" />
+      </svg>
+      <span className="h-px flex-1 bg-primary/15" />
+      <svg viewBox="0 0 128 32" className="h-8 w-24 shrink-0 overflow-visible sm:w-32">
+        {PIXELS.map((p, i) => (
+          <rect
+            key={i}
+            x={p.x - p.size / 2}
+            y={p.y - p.size / 2}
+            width={p.size}
+            height={p.size}
+            rx={p.size * 0.12}
+            style={{
+              fill: `color-mix(in oklch, var(--color-chart-2) ${p.mix}%, var(--color-chart-1))`,
+              opacity: p.o,
+            }}
+          />
+        ))}
+      </svg>
+    </div>
+  )
+}
+
+/** One labelled row of the credits table. */
+function CreditRow({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <div className="grid gap-4 lg:grid-cols-[10rem_minmax(0,1fr)] lg:gap-8">
+      <dt className="text-xs font-bold tracking-[0.2em] text-muted-foreground uppercase lg:pt-1.5">
+        {label}
+      </dt>
+      <dd>
+        {/* Tablets: the later columns hold the longer names, so they get a little more room. */}
+        <ul className="grid gap-5 sm:grid-cols-[1fr_1.15fr_1.2fr] sm:gap-6 lg:grid-cols-3 lg:gap-8">
+          {children}
+        </ul>
+      </dd>
+    </div>
   )
 }
 
@@ -49,104 +108,89 @@ export function HeroCard() {
         />
       </h1>
 
-      <CardContent className="grid gap-8 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-14">
-        {/* What it is */}
-        <div className="flex min-w-0 flex-col items-start gap-5 lg:justify-center">
-          <NodesOrnament />
-          <p className="font-brand text-4xl leading-[1.1] font-black text-balance text-primary sm:text-5xl 2xl:text-6xl">
-            {PROJECT.tagline}
-          </p>
-          <p className="max-w-2xl text-lg text-muted-foreground">
-            {PROJECT.description}
-          </p>
-          <div className="flex flex-wrap gap-2 pt-1">
-            <a href="#demo" className={cn(buttonVariants(), "h-11 px-4 sm:px-5")}>
-              Try the demo
-              <ArrowDown data-icon="inline-end" />
-            </a>
-            <a
-              href="#method"
-              className={cn(
-                buttonVariants({ variant: "outline" }),
-                "h-11 px-4 sm:px-5"
-              )}
-            >
-              How it works
-            </a>
-          </div>
-        </div>
-
-        {/* Who made it: the college, then the team as nodes on one link, like the logo.
-            Tablets set the two side by side; the desktop column stacks them again. */}
-        <section
-          aria-label="Team"
-          className="flex min-w-0 flex-col gap-5 rounded-2xl bg-white/55 p-5 ring-1 ring-(--glass-edge) sm:grid sm:grid-cols-2 sm:items-center sm:gap-6 sm:p-6 lg:flex lg:items-stretch lg:gap-5 lg:self-center"
-        >
+      <CardContent className="flex flex-col gap-8 sm:gap-10">
+        {/* Editorial opening: the headline large on one side; the college, the summary and
+            the way in on the other. */}
+        <div className="grid gap-6 lg:grid-cols-12 lg:gap-x-12 lg:gap-y-8">
           <img
             src={brandUrl("ccis-logo.webp")}
             alt={PROJECT.attribution}
             width={1440}
             height={304}
-            className="h-auto w-full max-w-80"
+            className="h-auto w-full max-w-72 lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:justify-self-end"
           />
-          <ul className="flex flex-col gap-5 border-t border-primary/15 pt-5 sm:border-s sm:border-t-0 sm:ps-6 sm:pt-0 lg:border-s-0 lg:border-t lg:ps-0 lg:pt-5">
-            {PEOPLE.map((person) => (
-              <li
-                key={person.name}
-                className="relative flex items-start gap-4 not-last:before:absolute not-last:before:inset-s-[5.5px] not-last:before:top-6 not-last:before:-bottom-5 not-last:before:w-px not-last:before:bg-linear-to-b not-last:before:from-chart-1/60 not-last:before:to-chart-2/60"
+          <p className="font-brand text-[2.5rem] leading-[1.04] font-black text-balance text-primary sm:text-6xl lg:col-span-7 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:self-center 2xl:text-7xl">
+            {PROJECT.tagline}
+            {/* the logo's diamond, as the full stop */}
+            <span
+              aria-hidden="true"
+              className="ms-[0.12em] inline-block size-[0.2em] rotate-45 rounded-[0.02em] bg-chart-2"
+            />
+          </p>
+          <div className="flex flex-col gap-5 lg:col-span-5 lg:col-start-8 lg:row-start-2 lg:self-end">
+            <p className="text-lg text-muted-foreground">{PROJECT.description}</p>
+            <div className="flex flex-wrap gap-2">
+              <a href="#demo" className={cn(buttonVariants(), "h-11 px-4 sm:px-5")}>
+                Try the demo
+                <ArrowDown data-icon="inline-end" />
+              </a>
+              <a
+                href="#method"
+                className={cn(
+                  buttonVariants({ variant: "outline" }),
+                  "h-11 px-4 sm:px-5"
+                )}
               >
+                How it works
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <SignalRule />
+
+        {/* Credits, set like a table: who made it, and what it stands on. */}
+        <dl className="flex flex-col gap-6 sm:gap-8">
+          <CreditRow label="Team">
+            {PEOPLE.map((person) => (
+              <li key={person.name} className="flex min-w-0 items-start gap-3">
                 <span
                   aria-hidden="true"
                   className={cn(
-                    "mt-1.5 size-3 shrink-0 rotate-45 rounded-xs",
+                    "mt-2 size-2.5 shrink-0 rotate-45 rounded-[1px] lg:mt-2.5",
                     person.id ? "bg-chart-1" : "bg-chart-2"
                   )}
                 />
                 <div className="min-w-0">
-                  <p className="text-base font-bold">{person.name}</p>
+                  <p className="text-base font-bold lg:text-lg">{person.name}</p>
                   <p className="text-sm text-muted-foreground">
                     {person.role}
                     {person.id && (
                       <>
                         {" · "}
-                        <span className="font-mono">ID {person.id}</span>
+                        <span className="font-mono">{person.id}</span>
                       </>
                     )}
                   </p>
                 </div>
               </li>
             ))}
-          </ul>
-        </section>
-
-        {/* What it stands on */}
-        <div className="flex min-w-0 flex-col gap-3 border-t border-primary/15 pt-6 lg:col-span-2">
-          <p className="text-sm font-bold">Built on</p>
-          <ul className="grid gap-3 lg:grid-cols-3">
-            {BUILT_ON.map((item, i) => {
-              const Icon = BUILT_ON_ICONS[i]
-              return (
-                <li
-                  key={item.name}
-                  className="flex min-w-0 items-center gap-3 rounded-xl bg-white/55 p-3.5 ring-1 ring-(--glass-edge)"
-                >
-                  <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-primary/8 text-primary">
-                    <Icon aria-hidden="true" className="size-5" />
-                  </span>
-                  <span className="flex min-w-0 flex-col">
-                    <span className="text-xs text-muted-foreground">
-                      {item.kind}
-                    </span>
-                    <span className="text-sm font-bold">{item.name}</span>
-                    <span className="text-xs text-muted-foreground">
-                      {item.source}
-                    </span>
-                  </span>
-                </li>
-              )
-            })}
-          </ul>
-        </div>
+          </CreditRow>
+          <div className="h-px bg-primary/15" />
+          <CreditRow label="Built on">
+            {BUILT_ON.map((item) => (
+              <li key={item.name} className="min-w-0 ps-5.5">
+                <p className="text-base font-bold lg:text-lg">{item.name}</p>
+                {/* One line on desktop; the kind and the citation on lines of their own below it. */}
+                <p className="text-sm text-muted-foreground">
+                  <span className="max-lg:block">{item.kind}</span>
+                  <span className="max-lg:hidden"> · </span>
+                  <span className="max-lg:block">{item.source}</span>
+                </p>
+              </li>
+            ))}
+          </CreditRow>
+        </dl>
       </CardContent>
     </Card>
   )
