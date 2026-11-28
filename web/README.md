@@ -16,7 +16,8 @@ npm run build     # static site in dist/, ready for any static host
 - `src/lib/brand-icons.ts`: the tool logos in that card, taken from Simple Icons (CC0).
 - `public/brand/`: the Thaheen logo (`thaheen-logo.svg`, a white version for dark
   backgrounds, and a transparent 3000 px `thaheen-logo.png` for slides), the Arabic-only
-  mark, the poster (`thaheen-poster.png`, 2400 x 1200) and the college logo. Both lines of
+  mark, the poster (`thaheen-poster.png`, 2400 x 1200, and `thaheen-hero.svg`, the same
+  design as a vector, shown at the top of the first card) and the college logo. Both lines of
   the logo are Thmanyah Serif Display Black converted to outlines; the Arabic uses the
   font's `ss01` feature for the large swash ن.
 - `public/og.jpg`: the poster at 1200 x 600, shown in link previews. When it changes, bump

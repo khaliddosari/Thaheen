@@ -9,8 +9,20 @@ export function HeroCard() {
   return (
     <Card
       id="overview"
-      className="scroll-mt-20 [--card-spacing:--spacing(6)] sm:[--card-spacing:--spacing(10)]"
+      className="scroll-mt-20 pt-0 [--card-spacing:--spacing(6)] sm:[--card-spacing:--spacing(10)]"
     >
+      {/* The poster's design: EEG traces run into the logo and leave as the pixels of a
+          generated image. Narrower screens crop the sides so the logo stays large. */}
+      <h1>
+        <img
+          src={brandUrl("thaheen-hero.svg")}
+          alt={`${PROJECT.name} ${PROJECT.arabicName}: EEG to Image Reconstruction`}
+          width={1200}
+          height={600}
+          fetchPriority="high"
+          className="block aspect-[4/3] w-full object-cover sm:aspect-[16/10] lg:aspect-[2/1]"
+        />
+      </h1>
       <CardContent className="flex flex-col items-center gap-5 text-center">
         <div className="flex w-full justify-center border-b border-primary/15 pb-5">
           <img
@@ -22,15 +34,6 @@ export function HeroCard() {
           />
         </div>
 
-        <h1>
-          <img
-            src={brandUrl("thaheen-logo.svg")}
-            alt={`${PROJECT.name} ${PROJECT.arabicName}`}
-            width={2849}
-            height={1789}
-            className="h-auto w-64 sm:w-96"
-          />
-        </h1>
         <p className="text-xl font-medium text-balance text-primary">
           {PROJECT.tagline}
         </p>
