@@ -7,7 +7,12 @@ No model runs in the browser: the demo replays images generated ahead of time.
 npm install
 npm run dev       # local preview while editing
 npm run build     # static site in dist/, ready for any static host
+npm run deploy    # build and publish to Cloudflare Workers
 ```
+
+Deploying uses Wrangler and the settings in `wrangler.jsonc`: the Worker `thaheen`, served
+on the custom domain `thaheen.khalid-ai.dev`. Run `npx wrangler login` once on a new
+machine.
 
 ## What to edit
 
