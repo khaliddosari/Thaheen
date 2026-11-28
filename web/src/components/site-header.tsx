@@ -1,22 +1,11 @@
 import { useEffect, useState } from "react"
-import { Menu as MenuPrimitive } from "@base-ui/react/menu"
-import { cn } from "cn"
-import { ArrowRight, Menu as MenuIcon } from "lucide-react"
-
-import { Button, buttonVariants } from "@/components/ui/button"
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
-import { PROJECT } from "@/content"
 
 const NAV = [
-  { id: "overview", label: "Overview" },
-  { id: "method", label: "How it works" },
-  { id: "demo", label: "Demo" },
-  { id: "results", label: "Results" },
-  { id: "stack", label: "Tech stack" },
+  { id: "overview", label: "Overview", short: "Home" },
+  { id: "method", label: "How it works", short: "Method" },
+  { id: "demo", label: "Demo", short: "Demo" },
+  { id: "results", label: "Results", short: "Results" },
+  { id: "stack", label: "Tech stack", short: "Stack" },
 ]
 const IDS = NAV.map((item) => item.id)
 
@@ -72,83 +61,23 @@ export function SiteHeader() {
       data-scrolled={scrolled}
       className="sticky top-0 z-30 border-b border-primary/10 bg-background/60 backdrop-blur-xl backdrop-saturate-150 transition-[background-color,box-shadow] duration-200 data-[scrolled=true]:bg-background/75 data-[scrolled=true]:shadow-(--glass-shadow)"
     >
-      <div className="mx-auto flex h-16 w-full max-w-5xl items-center gap-6 px-4 sm:px-6">
-        <a
-          href="#overview"
-          aria-label={`${PROJECT.name}, back to top`}
-          className="flex shrink-0 items-center gap-3 rounded-lg"
-        >
-          <img
-            src={`${import.meta.env.BASE_URL}favicon.svg`}
-            alt=""
-            width={36}
-            height={36}
-            className="size-9 rounded-[10px] shadow-sm"
-          />
-          <span className="flex flex-col">
-            <span className="font-brand text-[1.0625rem] leading-none font-black tracking-[0.16em] text-primary uppercase">
-              {PROJECT.name}
-            </span>
-            <span className="mt-1.5 text-xs leading-none text-muted-foreground">
-              Brain signals to images
-            </span>
-          </span>
-        </a>
-
-        <nav
-          aria-label="Page sections"
-          className="ms-auto hidden items-center gap-1 md:flex"
-        >
-          {NAV.map((item) => (
-            <a
-              key={item.id}
-              href={`#${item.id}`}
-              aria-current={active === item.id ? "location" : undefined}
-              className="rounded-full px-3.5 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground aria-[current=location]:bg-primary/8 aria-[current=location]:text-primary"
-            >
-              {item.label}
-            </a>
-          ))}
-        </nav>
-
-        <a
-          href="#demo"
-          className={cn(buttonVariants(), "hidden h-9 px-3.5 lg:inline-flex")}
-        >
-          Try the demo
-          <ArrowRight data-icon="inline-end" className="rtl:rotate-180" />
-        </a>
-
-        {/* Phones: one menu instead of four cramped links. Not modal, so the jump to a section is not undone by a scroll lock. */}
-        <DropdownMenu modal={false}>
-          <DropdownMenuTrigger
-            render={
-              <Button
-                variant="outline"
-                size="icon"
-                aria-label="Sections"
-                className="ms-auto size-10 md:hidden"
-              />
-            }
+      {/* Only the section tabs, centred. Phones get short labels so all five fit on one line. */}
+      <nav
+        aria-label="Page sections"
+        className="mx-auto flex h-14 w-full max-w-360 items-center justify-center gap-0.5 px-2 sm:gap-1 sm:px-6"
+      >
+        {NAV.map((item) => (
+          <a
+            key={item.id}
+            href={`#${item.id}`}
+            aria-current={active === item.id ? "location" : undefined}
+            className="rounded-full px-2.5 py-1.5 text-sm font-medium whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground aria-[current=location]:bg-primary/8 aria-[current=location]:text-primary sm:px-3.5"
           >
-            <MenuIcon />
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" sideOffset={8} className="w-56 p-1.5">
-            {NAV.map((item) => (
-              <MenuPrimitive.LinkItem
-                key={item.id}
-                href={`#${item.id}`}
-                closeOnClick
-                aria-current={active === item.id ? "location" : undefined}
-                data-slot="dropdown-menu-item"
-                className="flex min-h-10 items-center rounded-md px-3 text-base text-foreground outline-hidden select-none data-highlighted:bg-accent data-highlighted:text-accent-foreground aria-[current=location]:font-bold aria-[current=location]:text-primary"
-              >
-                {item.label}
-              </MenuPrimitive.LinkItem>
-            ))}
-          </DropdownMenuContent>
-        </DropdownMenu>
-      </div>
+            <span className="sm:hidden">{item.short}</span>
+            <span className="hidden sm:inline">{item.label}</span>
+          </a>
+        ))}
+      </nav>
     </header>
   )
 }

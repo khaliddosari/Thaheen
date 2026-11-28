@@ -10,7 +10,7 @@ export default function App() {
   return (
     <div className="flex min-h-svh flex-col">
       <SiteHeader />
-      <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-5 px-4 py-6 sm:px-6 lg:py-10">
+      <main className="mx-auto flex w-full max-w-360 flex-1 flex-col gap-5 px-4 py-6 sm:px-6 lg:py-10">
         <HeroCard />
         <MethodCard />
         {/* The demo and its results read as one joined unit. */}
