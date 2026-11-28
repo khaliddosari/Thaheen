@@ -27,7 +27,7 @@ export function HeroCard() {
             src={brandUrl("thaheen-logo.svg")}
             alt={`${PROJECT.name} ${PROJECT.arabicName}`}
             width={2849}
-            height={1651}
+            height={1789}
             className="h-auto w-64 sm:w-96"
           />
         </h1>
