@@ -146,7 +146,7 @@ export function DemoCard({ className }: { className?: string }) {
     <Card className={className}>
       <SectionHeader
         index="2"
-        title="Try it"
+        title="Testing"
         caption={`Pick a sample input. This is a replay: our model generated the images ahead of time, and these ${SAMPLES.length} are hand-picked successes from the test set.`}
         status={<StatusPill {...STATUS[phase]} />}
       />
