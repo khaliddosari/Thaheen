@@ -387,6 +387,38 @@
   --sidebar-accent-foreground: var(--accent-foreground);
   --sidebar-border: var(--border);
   --sidebar-ring: var(--ring);
+
+  /* The poster's own colours, sampled from the printed PDF so the two match. Its navy, body
+     text and muted text are already --primary, --foreground and --muted-foreground. */
+  --poster-band: #0d2555;
+  --poster-navy: #0d2b61;
+  --poster-blue: #3e6dc7;
+  --poster-sky: #4daade;
+  --poster-sky-text: #95cef1;
+  --poster-gray: #a4adbe;
+  --poster-gray-text: #687282;
+  --poster-faint: #cdd5e0;
+  --poster-ice: #e3effb;
+  --poster-mist: #dde6f5;
+  --poster-slate: #485670;
+  --poster-pale-dot: #a9b7cc;
+  --poster-ink: #e7effd;
+}
+
+@theme inline {
+  --color-poster-band: var(--poster-band);
+  --color-poster-navy: var(--poster-navy);
+  --color-poster-blue: var(--poster-blue);
+  --color-poster-sky: var(--poster-sky);
+  --color-poster-sky-text: var(--poster-sky-text);
+  --color-poster-gray: var(--poster-gray);
+  --color-poster-gray-text: var(--poster-gray-text);
+  --color-poster-faint: var(--poster-faint);
+  --color-poster-ice: var(--poster-ice);
+  --color-poster-mist: var(--poster-mist);
+  --color-poster-slate: var(--poster-slate);
+  --color-poster-pale-dot: var(--poster-pale-dot);
+  --color-poster-ink: var(--poster-ink);
 }
 
 /* --- The wash ------------------------------------------------------------
