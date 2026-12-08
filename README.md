@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="web/public/og.jpg" alt="Thaheen ذهين: EEG Brain Signals to Images Using Stable Diffusion" width="100%">
+  <img src="web/public/og.jpg" alt="The poster's header: EEG Brain Signals to Images Using Stable Diffusion, by Khalid Al Dosari and Muhannad Alhumaidi, supervised by Dr. Alaa Eldeen Ahmed" width="100%">
 </p>
 
 # Thaheen · ذهين
@@ -9,7 +9,9 @@ recorded with EEG. Thaheen reads one of those recordings and generates a new ima
 Stable Diffusion, trying to show what the person saw. The model is given the EEG and
 random noise, never the photo.
 
-**Live demo: [thaheen.khalid-ai.dev](https://thaheen.khalid-ai.dev)**
+**Live demo: [thaheen.khalid-ai.dev](https://thaheen.khalid-ai.dev)** ·
+[Poster (PDF)](https://thaheen.khalid-ai.dev/Thaheen_Poster.pdf) ·
+[Full report (PDF)](https://thaheen.khalid-ai.dev/Thaheen_Report.pdf)
 
 |                 |                                                                                         |
 | --------------- | --------------------------------------------------------------------------------------- |

@@ -4,7 +4,7 @@ import { ArrowDown, ArrowRight } from "lucide-react"
 
 import { PosterCard } from "@/components/poster-card"
 import { Card } from "@/components/ui/card"
-import { PIPELINE, REPORT_URL, SITE_URL } from "@/content"
+import { PIPELINE, POSTER_URL, REPORT_URL } from "@/content"
 import { SAMPLES, sampleUrl } from "@/lib/samples"
 
 const NAVY = "var(--poster-navy)"
@@ -223,38 +223,44 @@ export function PipelineCard({ className }: { className?: string }) {
   )
 }
 
-// The poster's QR code, module for module (29 x 29). It opens https://thaheen.khalid-ai.dev.
+// The full report's QR code, module for module (33 x 33, error correction M). It opens
+// REPORT_URL; made with OpenCV's QR encoder and checked by decoding it back.
 const QR_ROWS = [
-  "11111110000100101010001111111",
-  "10000010000010100011101000001",
-  "10111010111001100110101011101",
-  "10111010000001010010001011101",
-  "10111010101010111010001011101",
-  "10000010100011010001101000001",
-  "11111110101010101010101111111",
-  "00000000000001111110000000000",
-  "01001010110010100100110110100",
-  "11111101110100110100001011011",
-  "11110110011101001100010100001",
-  "00001100011111110101110001011",
-  "10010110100010011100100101001",
-  "10111100111111000010001010101",
-  "10110111010010100010000010001",
-  "10100001000100101100101101000",
-  "11110011000101101011110000001",
-  "11111101101011000010101111101",
-  "00000111001000010110100001001",
-  "00000000001011111110000111001",
-  "11010010111000100100111111011",
-  "00000000101111110010100010101",
-  "11111110011010111101101010001",
-  "10000010011001100101100011010",
-  "10111010110110010011111110011",
-  "10111010010011001010000100010",
-  "10111010011010001111110000011",
-  "10000010101110000110111101011",
-  "11111110010011010100110011010",
-]
+  "111111101101110001111001001111111",
+  "100000101000010000100111101000001",
+  "101110100011000101010010101011101",
+  "101110101101101110011010101011101",
+  "101110100010011001001010001011101",
+  "100000100000101000111000001000001",
+  "111111101010101010101010101111111",
+  "000000001100000001001011100000000",
+  "101101110110111001010100001001011",
+  "011000010011001010111101001101101",
+  "110011100110001011001001001111011",
+  "110001001010111000111010011101000",
+  "100100110100100100110011010001000",
+  "000001011100110010100100100101110",
+  "110000110110100110100100001100000",
+  "111111010011101010011101111011100",
+  "000010101111101100111101011011100",
+  "100110000000000101001011101011011",
+  "100111110111000101001110010110110",
+  "000110010101001010001001011010001",
+  "010100100111100000111100100111111",
+  "101100001100010100100001011001101",
+  "000011111111111011000111111010011",
+  "010111000011101010110011110101010",
+  "110101111110000101000011111110000",
+  "000000001010110111010001100011000",
+  "111111101101110010010101101010000",
+  "100000101100111010000101100011100",
+  "101110100111111101011001111110111",
+  "101110101011101001111110000101001",
+  "101110101110011000110000001101100",
+  "100000100000100111110011101110001",
+  "111111101110100111000101010010100",
+] as const
+const QR_SIZE = QR_ROWS.length
 const QR_PATH = QR_ROWS.flatMap((row, y) =>
   [...row].map((bit, x) => (bit === "1" ? `M${x} ${y}h1v1h-1z` : ""))
 ).join("")
@@ -262,9 +268,9 @@ const QR_PATH = QR_ROWS.flatMap((row, y) =>
 function QrCode({ className }: { className?: string }) {
   return (
     <svg
-      viewBox="0 0 29 29"
+      viewBox={`0 0 ${QR_SIZE} ${QR_SIZE}`}
       role="img"
-      aria-label={`QR code for ${SITE_URL}`}
+      aria-label={`QR code for ${REPORT_URL}`}
       shapeRendering="crispEdges"
       className={className}
     >
@@ -273,45 +279,33 @@ function QrCode({ className }: { className?: string }) {
   )
 }
 
-const tileLabel =
-  "text-xs font-bold tracking-[0.14em] whitespace-nowrap text-primary uppercase sm:text-sm"
-const tile =
-  "flex aspect-square w-full max-w-40 items-center justify-center rounded-2xl bg-white p-3 ring-4 ring-poster-mist"
-
-/** LIVE DEMO and FULL REPORT, as on the poster. */
+/** FULL REPORT, as on the poster: the report's QR code, then links to the report and the
+ *  poster. */
 export function LinksCard({ className }: { className?: string }) {
   return (
-    <Card className={cn("justify-center gap-5 px-5 py-6 sm:px-7", className)}>
-      <div className="mx-auto grid w-full max-w-sm grid-cols-2 gap-4 sm:gap-5">
-        <a href="#demo" className="group flex flex-col items-center gap-3 rounded-2xl">
-          <span className={tileLabel}>Live demo</span>
-          <span className={cn(tile, "transition-shadow group-hover:ring-poster-sky")}>
-            <QrCode className="size-full" />
-          </span>
-        </a>
-        {REPORT_URL ? (
-          <a href={REPORT_URL} className="group flex flex-col items-center gap-3 rounded-2xl">
-            <span className={tileLabel}>Full report</span>
-            <span className={cn(tile, "flex-col gap-1 text-center group-hover:ring-poster-sky")}>
-              <span className="text-base font-bold text-primary">Open the report</span>
-            </span>
-          </a>
-        ) : (
-          <div className="flex flex-col items-center gap-3">
-            <span className={tileLabel}>Full report</span>
-            <span className={cn(tile, "flex-col gap-1 text-center")}>
-              <span className="text-base font-bold text-primary">Report</span>
-              <span className="text-sm text-muted-foreground">coming soon</span>
-            </span>
-          </div>
-        )}
-      </div>
+    <Card className={cn("items-center justify-center gap-5 px-5 py-6 sm:px-7", className)}>
       <a
-        href={SITE_URL}
-        className="self-center rounded-sm text-center text-lg font-bold text-primary hover:underline"
+        href={REPORT_URL}
+        className="group flex w-full max-w-48 flex-col items-center gap-3 rounded-2xl"
       >
-        {SITE_URL.replace(/^https?:\/\//, "")}
+        <span className="text-xs font-bold tracking-[0.14em] whitespace-nowrap text-primary uppercase sm:text-sm">
+          Full report
+        </span>
+        <span className="flex aspect-square w-full items-center justify-center rounded-2xl bg-white p-4 ring-4 ring-poster-mist transition-shadow group-hover:ring-poster-sky">
+          <QrCode className="size-full" />
+        </span>
       </a>
+      <div className="flex flex-col items-center gap-1 text-center">
+        <a href={REPORT_URL} className="rounded-sm text-lg font-bold text-primary hover:underline">
+          Read the report (PDF)
+        </a>
+        <a
+          href={POSTER_URL}
+          className="rounded-sm text-sm text-muted-foreground hover:text-primary hover:underline"
+        >
+          View the poster (PDF)
+        </a>
+      </div>
     </Card>
   )
 }

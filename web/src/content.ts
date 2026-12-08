@@ -25,8 +25,10 @@ export const TEAM = [
 /** The address the poster's QR code opens. */
 export const SITE_URL = "https://thaheen.khalid-ai.dev"
 
-/** The full report. The poster's report QR is still a placeholder; set this when it exists. */
-export const REPORT_URL: string | null = null
+/** The full report and the poster, as PDFs in public/ (Thaheen_Report.pdf, Thaheen_Poster.pdf).
+ *  The page's QR code opens the report. */
+export const REPORT_URL = `${SITE_URL}/Thaheen_Report.pdf`
+export const POSTER_URL = `${SITE_URL}/Thaheen_Poster.pdf`
 
 /** Files in public/brand/. */
 export const brandUrl = (file: string) =>

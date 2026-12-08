@@ -30,13 +30,17 @@ machine.
 - `src/lib/brand-icons.ts`: the LinkedIn mark in the footer.
 - `public/brand/`: the Thaheen logo (`thaheen-logo.svg`, a white version for dark
   backgrounds, and a transparent 3000 px `thaheen-logo.png` for slides), the Arabic-only
-  mark, the link-preview banner (`thaheen-hero.svg`, rendered to `thaheen-poster.png` at
-  2400 x 1200 and to `public/og.jpg`) and the college logo (`ccis-logo-white.webp` has white lettering
-  for the navy title band). Both lines of the logo are Thmanyah Serif Display Black
-  converted to outlines; the Arabic uses the font's `ss01` feature for the large swash ن.
-- `public/og.jpg`: the banner at 1200 x 600, shown in link previews, with the poster's title
-  in Thmanyah Serif Display Bold. When it changes, bump the `?v=` on `og:image` in
-  `index.html` so WhatsApp and others fetch it again.
+  mark, the Thaheen banner (`thaheen-hero.svg`, rendered to `thaheen-poster.png` at
+  2400 x 1200), the college logo (`ccis-logo-white.webp` has white lettering for the navy
+  title band) and `report-qr.svg`, the full report's QR code with its quiet zone, for the
+  printed poster. Both lines of the logo are Thmanyah Serif Display Black converted to
+  outlines; the Arabic uses the font's `ss01` feature for the large swash ن.
+- `public/og.jpg`: the poster's header at 1200 x 600, shown in link previews: a screenshot of
+  the page's title band, laid out for the 2:1 frame. When it changes, bump the `?v=` on
+  `og:image` in `index.html` so WhatsApp and others fetch it again.
+- `public/Thaheen_Poster.pdf` and `public/Thaheen_Report.pdf`: the poster and the full
+  report, linked from the card beside the pipeline (`REPORT_URL` and `POSTER_URL` in
+  `src/content.ts`). The QR code on that card opens the report.
 - `src/data/samples.json` and `public/samples/`: the curated pairs the demo's Run pipeline
   button picks from at random, without repeats until every pair has been shown.
 
