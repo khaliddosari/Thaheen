@@ -53,10 +53,11 @@ those the classifier got right and then checked by eye. Pairs with visible artef
 recognisable people or weapons were left out. Each photo appears once: where both test
 participants' recordings of a photo worked, the image closer to the photo in CLIP
 similarity was kept. They are successes, not typical output. The
-Results card shows the poster's test-set scores (50-way top-1 accuracy) instead: 35.5% for
-the 128-sensor model on participant 2's 163 test recordings, and 14.6% for the 20-sensor
-model on both test participants' 327 recordings. On those 327 recordings the 128-sensor
-model scores 33.8%; on participant 2 alone the 20-sensor model scores 17.3%.
+Results card shows the poster's test-set scores instead, as in the full report (50-way
+top-1 accuracy, each recording scored as the mean over 5 generated images): 37.3% for the
+128-sensor model on participant 2's 163 test recordings, and 14.2% for the 20-sensor model
+on both test participants' 327 recordings. On those 327 recordings the 128-sensor model
+scores 33.4%; on participant 2 alone the 20-sensor model scores 16.8%.
 
 The photos are from ImageNet and the recordings from ImageNet-EEG (Spampinato et al.,
 2017). Check their terms before publishing the site.

@@ -37,27 +37,33 @@ The approach follows DreamDiffusion (Bai et al., 2023).
 
 ## Results
 
-We trained three models that differ only in which EEG channels they read. Each was scored
-on the held-out test set: 327 recordings from participants 2 and 4, one generated image
-per recording, guidance 3, 50 sampling steps.
+We trained three models that differ only in which EEG channels they read, chose each
+checkpoint on the validation set, and scored them on the held-out test set: 327 recordings
+from participants 2 and 4. Every recording gets 5 generated images (DDIM, 50 steps); each
+score is the mean over those 5 images, then over recordings. These are the figures in the
+[full report](https://thaheen.khalid-ai.dev/Thaheen_Report.pdf) (Table 5.1).
 
-| Model    | EEG channels                         | 50-way accuracy | 40-class accuracy | CLIP similarity |
-| -------- | ------------------------------------ | --------------- | ----------------- | --------------- |
-| **A128** | all 128                              | **33.8%**       | **31.5%**         | **0.583**       |
-| B        | 20 over the visual cortex            | 14.6%           | 13.8%             | 0.552           |
-| C        | 20, placed like a consumer headset   | 10.8%           | 8.9%              | 0.530           |
-| Chance   |                                      | 2%              | 2.5%              |                 |
+| Model    | EEG channels                       | 50-way    | Best of 5 | 40-class  | 2-way     | Participant 2 | Participant 4 |
+| -------- | ---------------------------------- | --------- | --------- | --------- | --------- | ------------- | ------------- |
+| **A128** | all 128                            | **33.4%** | **34.9%** | **31.5%** | **67.7%** | **37.3%**     | **29.6%**     |
+| B        | 20 over the visual cortex          | 14.2%     | 16.8%     | 12.9%     | 58.3%     | 16.8%         | 11.6%         |
+| C        | 20, placed like a consumer headset | 10%       | 10.0%     | 8.1%      | 55.9%     | 7.9%          | 11.1%         |
+| Chance   |                                    | 2%        | 2%        | 2.5%      | 50%       | 2%            | 2%            |
 
-On its better test participant (participant 2, 163 recordings), A128 scores 35.5%, 33.7%
-and 0.588. These are the figures shown on the demo site.
+The poster and the demo site show 37.3% (A128 on participant 2) and 14.2% (B on both
+participants).
 
 - **50-way accuracy** (the DreamDiffusion and MinD-Vis metric): an ImageNet ViT-H/14
   classifier must favour the real photo's class over 49 random other classes when shown
-  the generated image.
+  the generated image. Participant columns use this metric.
+- **Best of 5**: the 50-way score of the best of the 5 images, as DreamDiffusion reports it.
 - **40-class accuracy**: the same classifier, limited to the dataset's 40 categories, picks
   the right one.
-- **CLIP similarity**: cosine similarity between the generated and real images in CLIP
-  ViT-L/14 space.
+- **2-way**: in CLIP space, the generated image is closer to its own real photo than to
+  another real photo.
+
+Plain CLIP similarity is not reported: it is inflated by what all CLIP image embeddings
+share, so it barely separates good images from bad ones (see the report, Section 3.2.5).
 
 **What "held out" means here.** No test recording was ever used in training. The test
 *photos*, however, were all seen in training, paired with other participants' recordings:

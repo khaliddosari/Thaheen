@@ -77,28 +77,30 @@ export const DREAMDIFFUSION = [
 export const METHODOLOGY =
   "Like DreamDiffusion, we train on ImageNet-EEG [2], where 6 people viewed 2,000 photos of 40 objects. We then retrain using only 20 of its 128 sensors."
 
-// 50-way top-1 accuracy, from the summary.csv files of the generated-image archives:
-// 35.5% is model A128 (all 128 channels) on participant 2's 163 test recordings; 14.6% is
-// model B (20 posterior channels) on both test participants' 327 recordings. For the same
-// 327 recordings A128 scores 33.8%; for participant 2 alone B scores 17.3%.
+// 50-way top-1 accuracy, as in the full report (Table 5.1): each recording scored as the mean
+// over 5 generated images, checkpoint chosen on validation. 37.3% is model A128 (all 128
+// channels) on participant 2's 163 test recordings; 14.2% is model B (20 posterior channels)
+// on both test participants' 327 recordings. For the same 327 recordings A128 scores 33.4%;
+// for participant 2 alone B scores 16.8%. DreamDiffusion's 32.3% is its no-pretraining
+// variant: subject 4, best of 5 images, checkpoint chosen on the test set (report, Table 5.2).
 export const RESULTS = {
   legend: { ours: "Ours", theirs: "DreamDiffusion, comparable setup" },
   headline: [
-    { who: "Ours", value: 35.5 },
+    { who: "Ours", value: 37.3 },
     { who: "DreamDiffusion", value: 32.3 },
   ],
   groups: [
     {
       label: "128 sensors accuracy",
       rows: [
-        { who: "Ours", value: 35.5 },
+        { who: "Ours", value: 37.3 },
         { who: "DreamDiffusion", value: 32.3 },
       ],
     },
     {
       label: "20 sensors",
       rows: [
-        { who: "Ours", value: 14.6 },
+        { who: "Ours", value: 14.2 },
         { who: "DreamDiffusion", value: null },
       ],
     },
@@ -109,7 +111,7 @@ export const RESULTS = {
 }
 
 export const CONCLUSION =
-  "We cut the sensors by 84%, from 128 to 20, yet the images stayed almost as close to the real photos: their similarity fell only 5%. With all 128 sensors, our model reaches 35.5% accuracy, nearly 18 times better than guessing."
+  "We cut the sensors by 84%, from 128 to 20, and the model still picks the right object 7 times more often than guessing. With all 128 sensors, it reaches 37.3% accuracy, nearly 19 times better than guessing."
 
 export const FUTURE_WORK =
   "Our next objective is to raise the 20-sensor accuracy, then test the model on a real low-cost headset and on new people without retraining."
