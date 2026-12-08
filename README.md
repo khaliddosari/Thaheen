@@ -74,6 +74,7 @@ typical output.
 | `pretraining (1).ipynb`            | Masked signal pretraining of EEG encoders on THINGS-EEG2, DreamDiffusion-style, for three channel layouts. This was an experiment: the models in the results table train their encoder from scratch. |
 | `finetuning_imagenet_v3 (1).ipynb` | Trains the encoder with Stable Diffusion on ImageNet-EEG, picks the checkpoint and guidance on validation, then scores the test set. Every setting is listed in its control panel.            |
 | `generate_images.ipynb`            | Packages a trained run into a single file, then generates and scores images from it for any split, class or participant.                                                                     |
+| `export_demo_eeg.py`               | A Colab cell that exports the recorded EEG behind the demo's 58 samples into `web/public/eeg/`, so the site's EEG viewer shows the real trials instead of simulated ones.                     |
 | `web/`                             | The demo site. See [`web/README.md`](web/README.md).                                                                                                                                             |
 
 The archives of generated images (`*_train-val-test_train5_guidance3_steps50.zip`) are
