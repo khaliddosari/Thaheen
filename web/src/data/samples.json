@@ -1,7 +1,6 @@
 [
   {
     "id": "n02504458_2716_p4",
-    "group": "animals",
     "label": "African elephant",
     "participant": 4,
     "real": "n02504458_2716.webp",
@@ -9,23 +8,13 @@
   },
   {
     "id": "n02124075_14886_p4",
-    "group": "animals",
     "label": "Egyptian cat",
     "participant": 4,
     "real": "n02124075_14886.webp",
     "generated": "n02124075_14886_p4.webp"
   },
   {
-    "id": "n02124075_6197_p2",
-    "group": "animals",
-    "label": "Egyptian cat",
-    "participant": 2,
-    "real": "n02124075_6197.webp",
-    "generated": "n02124075_6197_p2.webp"
-  },
-  {
     "id": "n02124075_6197_p4",
-    "group": "animals",
     "label": "Egyptian cat",
     "participant": 4,
     "real": "n02124075_6197.webp",
@@ -33,7 +22,6 @@
   },
   {
     "id": "n02106662_16778_p2",
-    "group": "animals",
     "label": "German shepherd",
     "participant": 2,
     "real": "n02106662_16778.webp",
@@ -41,7 +29,6 @@
   },
   {
     "id": "n02106662_62679_p4",
-    "group": "animals",
     "label": "German shepherd",
     "participant": 4,
     "real": "n02106662_62679.webp",
@@ -49,7 +36,6 @@
   },
   {
     "id": "n02492035_16430_p2",
-    "group": "animals",
     "label": "Capuchin monkey",
     "participant": 2,
     "real": "n02492035_16430.webp",
@@ -57,7 +43,6 @@
   },
   {
     "id": "n02389026_3269_p2",
-    "group": "animals",
     "label": "Sorrel horse",
     "participant": 2,
     "real": "n02389026_3269.webp",
@@ -65,7 +50,6 @@
   },
   {
     "id": "n02389026_6377_p2",
-    "group": "animals",
     "label": "Sorrel horse",
     "participant": 2,
     "real": "n02389026_6377.webp",
@@ -73,7 +57,6 @@
   },
   {
     "id": "n02389026_724_p2",
-    "group": "animals",
     "label": "Sorrel horse",
     "participant": 2,
     "real": "n02389026_724.webp",
@@ -81,7 +64,6 @@
   },
   {
     "id": "n02690373_20090_p4",
-    "group": "vehicles",
     "label": "Airliner",
     "participant": 4,
     "real": "n02690373_20090.webp",
@@ -89,23 +71,13 @@
   },
   {
     "id": "n02690373_9676_p2",
-    "group": "vehicles",
     "label": "Airliner",
     "participant": 2,
     "real": "n02690373_9676.webp",
     "generated": "n02690373_9676_p2.webp"
   },
   {
-    "id": "n02690373_9676_p4",
-    "group": "vehicles",
-    "label": "Airliner",
-    "participant": 4,
-    "real": "n02690373_9676.webp",
-    "generated": "n02690373_9676_p4.webp"
-  },
-  {
     "id": "n02951358_29817_p2",
-    "group": "vehicles",
     "label": "Canoe",
     "participant": 2,
     "real": "n02951358_29817.webp",
@@ -113,7 +85,6 @@
   },
   {
     "id": "n03100240_10410_p4",
-    "group": "vehicles",
     "label": "Convertible",
     "participant": 4,
     "real": "n03100240_10410.webp",
@@ -121,7 +92,6 @@
   },
   {
     "id": "n03100240_20935_p4",
-    "group": "vehicles",
     "label": "Convertible",
     "participant": 4,
     "real": "n03100240_20935.webp",
@@ -129,7 +99,6 @@
   },
   {
     "id": "n03100240_3310_p4",
-    "group": "vehicles",
     "label": "Convertible",
     "participant": 4,
     "real": "n03100240_3310.webp",
@@ -137,7 +106,6 @@
   },
   {
     "id": "n03272562_4339_p2",
-    "group": "vehicles",
     "label": "Electric locomotive",
     "participant": 2,
     "real": "n03272562_4339.webp",
@@ -145,23 +113,13 @@
   },
   {
     "id": "n03792782_122_p2",
-    "group": "vehicles",
     "label": "Mountain bike",
     "participant": 2,
     "real": "n03792782_122.webp",
     "generated": "n03792782_122_p2.webp"
   },
   {
-    "id": "n03792782_442_p2",
-    "group": "vehicles",
-    "label": "Mountain bike",
-    "participant": 2,
-    "real": "n03792782_442.webp",
-    "generated": "n03792782_442_p2.webp"
-  },
-  {
     "id": "n03792782_442_p4",
-    "group": "vehicles",
     "label": "Mountain bike",
     "participant": 4,
     "real": "n03792782_442.webp",
@@ -169,39 +127,20 @@
   },
   {
     "id": "n13054560_8062_p2",
-    "group": "nature",
     "label": "Bolete mushroom",
     "participant": 2,
     "real": "n13054560_8062.webp",
     "generated": "n13054560_8062_p2.webp"
   },
   {
-    "id": "n11939491_10024_p2",
-    "group": "nature",
-    "label": "Daisy",
-    "participant": 2,
-    "real": "n11939491_10024.webp",
-    "generated": "n11939491_10024_p2.webp"
-  },
-  {
     "id": "n11939491_10024_p4",
-    "group": "nature",
     "label": "Daisy",
     "participant": 4,
     "real": "n11939491_10024.webp",
     "generated": "n11939491_10024_p4.webp"
   },
   {
-    "id": "n11939491_16390_p2",
-    "group": "nature",
-    "label": "Daisy",
-    "participant": 2,
-    "real": "n11939491_16390.webp",
-    "generated": "n11939491_16390_p2.webp"
-  },
-  {
     "id": "n11939491_16390_p4",
-    "group": "nature",
     "label": "Daisy",
     "participant": 4,
     "real": "n11939491_16390.webp",
@@ -209,7 +148,6 @@
   },
   {
     "id": "n11939491_5055_p2",
-    "group": "nature",
     "label": "Daisy",
     "participant": 2,
     "real": "n11939491_5055.webp",
@@ -217,7 +155,6 @@
   },
   {
     "id": "n11939491_51732_p2",
-    "group": "nature",
     "label": "Daisy",
     "participant": 2,
     "real": "n11939491_51732.webp",
@@ -225,7 +162,6 @@
   },
   {
     "id": "n11939491_59345_p2",
-    "group": "nature",
     "label": "Daisy",
     "participant": 2,
     "real": "n11939491_59345.webp",
@@ -233,23 +169,13 @@
   },
   {
     "id": "n07873807_3354_p2",
-    "group": "nature",
     "label": "Pizza",
     "participant": 2,
     "real": "n07873807_3354.webp",
     "generated": "n07873807_3354_p2.webp"
   },
   {
-    "id": "n07873807_3354_p4",
-    "group": "nature",
-    "label": "Pizza",
-    "participant": 4,
-    "real": "n07873807_3354.webp",
-    "generated": "n07873807_3354_p4.webp"
-  },
-  {
     "id": "n03272010_1242_p2",
-    "group": "leisure",
     "label": "Electric guitar",
     "participant": 2,
     "real": "n03272010_1242.webp",
@@ -257,7 +183,6 @@
   },
   {
     "id": "n03445777_15294_p4",
-    "group": "leisure",
     "label": "Golf ball",
     "participant": 4,
     "real": "n03445777_15294.webp",
@@ -265,7 +190,6 @@
   },
   {
     "id": "n03445777_2493_p4",
-    "group": "leisure",
     "label": "Golf ball",
     "participant": 4,
     "real": "n03445777_2493.webp",
@@ -273,7 +197,6 @@
   },
   {
     "id": "n03445777_2548_p4",
-    "group": "leisure",
     "label": "Golf ball",
     "participant": 4,
     "real": "n03445777_2548.webp",
@@ -281,23 +204,13 @@
   },
   {
     "id": "n03445777_6397_p2",
-    "group": "leisure",
     "label": "Golf ball",
     "participant": 2,
     "real": "n03445777_6397.webp",
     "generated": "n03445777_6397_p2.webp"
   },
   {
-    "id": "n03445777_6397_p4",
-    "group": "leisure",
-    "label": "Golf ball",
-    "participant": 4,
-    "real": "n03445777_6397.webp",
-    "generated": "n03445777_6397_p4.webp"
-  },
-  {
     "id": "n03445777_9216_p4",
-    "group": "leisure",
     "label": "Golf ball",
     "participant": 4,
     "real": "n03445777_9216.webp",
@@ -305,7 +218,6 @@
   },
   {
     "id": "n03452741_1177_p2",
-    "group": "leisure",
     "label": "Grand piano",
     "participant": 2,
     "real": "n03452741_1177.webp",
@@ -313,23 +225,13 @@
   },
   {
     "id": "n03452741_2982_p2",
-    "group": "leisure",
     "label": "Grand piano",
     "participant": 2,
     "real": "n03452741_2982.webp",
     "generated": "n03452741_2982_p2.webp"
   },
   {
-    "id": "n03452741_2982_p4",
-    "group": "leisure",
-    "label": "Grand piano",
-    "participant": 4,
-    "real": "n03452741_2982.webp",
-    "generated": "n03452741_2982_p4.webp"
-  },
-  {
     "id": "n03888257_16741_p2",
-    "group": "leisure",
     "label": "Parachute",
     "participant": 2,
     "real": "n03888257_16741.webp",
@@ -337,7 +239,6 @@
   },
   {
     "id": "n03982430_4411_p2",
-    "group": "leisure",
     "label": "Pool table",
     "participant": 2,
     "real": "n03982430_4411.webp",
@@ -345,7 +246,6 @@
   },
   {
     "id": "n03982430_7125_p2",
-    "group": "leisure",
     "label": "Pool table",
     "participant": 2,
     "real": "n03982430_7125.webp",
@@ -353,7 +253,6 @@
   },
   {
     "id": "n02992529_35743_p4",
-    "group": "tech",
     "label": "Mobile phone",
     "participant": 4,
     "real": "n02992529_35743.webp",
@@ -361,7 +260,6 @@
   },
   {
     "id": "n03180011_4255_p4",
-    "group": "tech",
     "label": "Desktop computer",
     "participant": 4,
     "real": "n03180011_4255.webp",
@@ -369,7 +267,6 @@
   },
   {
     "id": "n03180011_4854_p4",
-    "group": "tech",
     "label": "Desktop computer",
     "participant": 4,
     "real": "n03180011_4854.webp",
@@ -377,7 +274,6 @@
   },
   {
     "id": "n03180011_9576_p4",
-    "group": "tech",
     "label": "Desktop computer",
     "participant": 4,
     "real": "n03180011_9576.webp",
@@ -385,7 +281,6 @@
   },
   {
     "id": "n03180011_9698_p4",
-    "group": "tech",
     "label": "Desktop computer",
     "participant": 4,
     "real": "n03180011_9698.webp",
@@ -393,7 +288,6 @@
   },
   {
     "id": "n04044716_17472_p2",
-    "group": "tech",
     "label": "Radio telescope",
     "participant": 2,
     "real": "n04044716_17472.webp",
@@ -401,7 +295,6 @@
   },
   {
     "id": "n04044716_555_p2",
-    "group": "tech",
     "label": "Radio telescope",
     "participant": 2,
     "real": "n04044716_555.webp",
@@ -409,7 +302,6 @@
   },
   {
     "id": "n04069434_3119_p4",
-    "group": "tech",
     "label": "Reflex camera",
     "participant": 4,
     "real": "n04069434_3119.webp",
@@ -417,7 +309,6 @@
   },
   {
     "id": "n02906734_3648_p2",
-    "group": "household",
     "label": "Broom",
     "participant": 2,
     "real": "n02906734_3648.webp",
@@ -425,7 +316,6 @@
   },
   {
     "id": "n03063599_5019_p4",
-    "group": "household",
     "label": "Coffee mug",
     "participant": 4,
     "real": "n03063599_5019.webp",
@@ -433,7 +323,6 @@
   },
   {
     "id": "n03063599_858_p4",
-    "group": "household",
     "label": "Coffee mug",
     "participant": 4,
     "real": "n03063599_858.webp",
@@ -441,7 +330,6 @@
   },
   {
     "id": "n03590841_6382_p4",
-    "group": "household",
     "label": "Jack-o'-lantern",
     "participant": 4,
     "real": "n03590841_6382.webp",
@@ -449,7 +337,6 @@
   },
   {
     "id": "n03775071_6122_p2",
-    "group": "household",
     "label": "Mitten",
     "participant": 2,
     "real": "n03775071_6122.webp",
@@ -457,7 +344,6 @@
   },
   {
     "id": "n04120489_5424_p4",
-    "group": "household",
     "label": "Running shoe",
     "participant": 4,
     "real": "n04120489_5424.webp",

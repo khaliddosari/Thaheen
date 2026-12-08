@@ -37,15 +37,16 @@ machine.
 - `public/og.jpg`: the banner at 1200 x 600, shown in link previews, with the poster's title
   in Thmanyah Serif Display Bold. When it changes, bump the `?v=` on `og:image` in
   `index.html` so WhatsApp and others fetch it again.
-- `src/data/samples.json` and `public/samples/`: the curated pairs the demo picks from.
-  Each entry has a `group` that matches one of the input buttons in
-  `src/components/demo-card.tsx`.
+- `src/data/samples.json` and `public/samples/`: the curated pairs the demo's Run pipeline
+  button picks from at random, without repeats until every pair has been shown.
 
 ## About the samples
 
-58 pairs from model A128 on test recordings (50 sampling steps, guidance 3), chosen from
+50 pairs from model A128 on test recordings (50 sampling steps, guidance 3), chosen from
 those the classifier got right and then checked by eye. Pairs with visible artefacts,
-recognisable people or weapons were left out. They are successes, not typical output. The
+recognisable people or weapons were left out. Each photo appears once: where both test
+participants' recordings of a photo worked, the image closer to the photo in CLIP
+similarity was kept. They are successes, not typical output. The
 Results card shows the poster's test-set scores (50-way top-1 accuracy) instead: 35.5% for
 the 128-sensor model on participant 2's 163 test recordings, and 14.6% for the 20-sensor
 model on both test participants' 327 recordings. On those 327 recordings the 128-sensor

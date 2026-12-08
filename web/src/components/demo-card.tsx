@@ -3,14 +3,8 @@ import { cn } from "cn"
 import {
   ArrowDown,
   ArrowRight,
-  Car,
-  Coffee,
-  Flower2,
   Image as ImageIcon,
-  Monitor,
-  Music,
-  PawPrint,
-  Shuffle,
+  Play,
   Sparkles,
   type LucideIcon,
 } from "lucide-react"
@@ -38,19 +32,6 @@ const STAGES = [
   "Encoding it with the EEG encoder…",
   "Stable Diffusion is turning noise into an image…",
 ]
-
-const INPUTS: { id: string; label: string; icon: LucideIcon }[] = [
-  { id: "animals", label: "Animals", icon: PawPrint },
-  { id: "vehicles", label: "Vehicles", icon: Car },
-  { id: "nature", label: "Flowers & food", icon: Flower2 },
-  { id: "leisure", label: "Sport & music", icon: Music },
-  { id: "tech", label: "Technology", icon: Monitor },
-  { id: "household", label: "Everyday objects", icon: Coffee },
-  { id: "any", label: "Surprise me", icon: Shuffle },
-]
-
-const poolFor = (input: string) =>
-  input === "any" ? SAMPLES : SAMPLES.filter((s) => s.group === input)
 
 type Phase = "idle" | "running" | "done"
 
@@ -139,7 +120,6 @@ function ModelStep({ busy }: { busy: boolean }) {
 
 export function DemoCard({ className }: { className?: string }) {
   const [phase, setPhase] = useState<Phase>("idle")
-  const [input, setInput] = useState<string | null>(null)
   const [stage, setStage] = useState(0)
   const [sample, setSample] = useState<Sample | null>(null)
   const [seen] = useState(loadSeen)
@@ -147,16 +127,15 @@ export function DemoCard({ className }: { className?: string }) {
   const last = useRef<Sample | null>(null)
   const output = useRef<HTMLDivElement>(null)
 
-  async function run(id: string) {
+  async function run() {
     if (busy.current) return
     busy.current = true
 
-    const next = pickSample(poolFor(id), last.current, seen)
+    const next = pickSample(SAMPLES, last.current, seen)
     last.current = next
     saveSeen(seen)
 
     // The recording shows at once and sweeps in; the images wait for the model.
-    setInput(id)
     setSample(next)
     setPhase("running")
     setStage(0)
@@ -183,35 +162,19 @@ export function DemoCard({ className }: { className?: string }) {
       className={className}
     >
       <p className="max-w-3xl text-muted-foreground">
-        Pick a sample input to replay one of {SAMPLES.length} test recordings. Our model
-        generated these images ahead of time; they are hand-picked successes, not typical
-        output.
+        Run the pipeline to replay one of {SAMPLES.length} test recordings, picked at random.
+        Our model generated these images ahead of time; they are hand-picked successes, not
+        typical output.
       </p>
 
-      <div
-        role="group"
-        aria-label="Sample inputs (EEG recordings)"
-        className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap"
+      <Button
+        aria-disabled={phase === "running"}
+        onClick={run}
+        className="h-12 gap-2.5 self-start px-5 text-base aria-disabled:cursor-wait aria-disabled:opacity-60 max-sm:self-stretch"
       >
-        {INPUTS.map(({ id, label, icon: Icon }) => (
-          <Button
-            key={id}
-            variant={input === id ? "default" : "outline"}
-            aria-pressed={input === id}
-            aria-disabled={phase === "running"}
-            onClick={() => run(id)}
-            className="h-auto min-h-12 justify-start gap-2.5 px-3 py-2 text-start whitespace-normal last:col-span-2 aria-disabled:cursor-wait aria-disabled:opacity-60 sm:px-3.5"
-          >
-            <Icon aria-hidden="true" />
-            <span className="flex min-w-0 flex-col leading-tight">
-              <span>{label}</span>
-              <span className="text-xs font-normal opacity-75">
-                {poolFor(id).length} recordings
-              </span>
-            </span>
-          </Button>
-        ))}
-      </div>
+        <Play aria-hidden="true" className="fill-current" />
+        Run pipeline
+      </Button>
 
       <div
         ref={output}
@@ -255,7 +218,7 @@ export function DemoCard({ className }: { className?: string }) {
             aria-live="polite"
             className="flex min-h-12 flex-col items-center justify-center gap-0.5 text-center text-sm text-muted-foreground"
           >
-            {phase === "idle" && <p>Choose a sample input to start.</p>}
+            {phase === "idle" && <p>Press Run pipeline to start.</p>}
             {phase === "running" && <p>{STAGES[stage]}</p>}
             {phase === "done" && sample && (
               <>
