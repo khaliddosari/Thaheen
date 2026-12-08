@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="web/public/og.jpg" alt="Thaheen ذهين: EEG to Image Reconstruction" width="100%">
+  <img src="web/public/og.jpg" alt="Thaheen ذهين: EEG Brain Signals to Images Using Stable Diffusion" width="100%">
 </p>
 
 # Thaheen · ذهين

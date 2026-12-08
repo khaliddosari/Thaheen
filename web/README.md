@@ -30,12 +30,13 @@ machine.
 - `src/lib/brand-icons.ts`: the LinkedIn mark in the footer.
 - `public/brand/`: the Thaheen logo (`thaheen-logo.svg`, a white version for dark
   backgrounds, and a transparent 3000 px `thaheen-logo.png` for slides), the Arabic-only
-  mark, the earlier banner (`thaheen-poster.png`, 2400 x 1200, and `thaheen-hero.svg`, the
-  same design as a vector) and the college logo (`ccis-logo-white.webp` has white lettering
+  mark, the link-preview banner (`thaheen-hero.svg`, rendered to `thaheen-poster.png` at
+  2400 x 1200 and to `public/og.jpg`) and the college logo (`ccis-logo-white.webp` has white lettering
   for the navy title band). Both lines of the logo are Thmanyah Serif Display Black
   converted to outlines; the Arabic uses the font's `ss01` feature for the large swash ن.
-- `public/og.jpg`: the poster at 1200 x 600, shown in link previews. When it changes, bump
-  the `?v=` on `og:image` in `index.html` so WhatsApp and others fetch it again.
+- `public/og.jpg`: the banner at 1200 x 600, shown in link previews, with the poster's title
+  in Thmanyah Serif Display Bold. When it changes, bump the `?v=` on `og:image` in
+  `index.html` so WhatsApp and others fetch it again.
 - `src/data/samples.json` and `public/samples/`: the curated pairs the demo picks from.
   Each entry has a `group` that matches one of the input buttons in
   `src/components/demo-card.tsx`.
