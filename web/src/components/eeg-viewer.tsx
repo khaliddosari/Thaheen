@@ -6,7 +6,6 @@ import {
   type PointerEvent as ReactPointerEvent,
 } from "react"
 import { cn } from "cn"
-import { Info } from "lucide-react"
 
 import {
   CHANNELS,
@@ -316,7 +315,10 @@ export function EegViewer({
           {sample ? (
             <>
               Participant {sample.participant}
-              <span className="font-normal text-muted-foreground"> · test recording</span>
+              <span className="font-normal text-muted-foreground">
+                {" "}
+                · {recorded ? "recorded trial" : "simulated trace"}
+              </span>
             </>
           ) : (
             <span className="font-normal text-muted-foreground">Waiting for a recording</span>
@@ -406,7 +408,14 @@ export function EegViewer({
                 className="absolute bottom-1 start-1 w-1 rounded-full bg-primary"
                 style={{ height: scale.height }}
               />
-              <span className="absolute start-3 bottom-1 font-mono text-[10px] leading-none whitespace-nowrap text-muted-foreground [writing-mode:vertical-rl] rotate-180">
+              <span
+                title={
+                  recording?.unit === "SD"
+                    ? "standard deviations, as the dataset is published"
+                    : undefined
+                }
+                className="absolute start-3 bottom-1 font-mono text-[10px] leading-none whitespace-nowrap text-muted-foreground [writing-mode:vertical-rl] rotate-180"
+              >
                 {scale.label}
               </span>
             </>
@@ -442,28 +451,6 @@ export function EegViewer({
           )
         )}
       </div>
-      <p className="flex items-start gap-1.5 border-t border-poster-mist pt-2 text-xs text-muted-foreground">
-        <Info aria-hidden="true" className="mt-px size-3.5 shrink-0" />
-        <span>
-          {!recorded ? (
-            <>
-              Simulated trace for illustration, laid out like ImageNet-EEG&rsquo;s 128-sensor cap.
-              The image was generated from the real recording.
-            </>
-          ) : sample ? (
-            <>
-              Recorded EEG from ImageNet-EEG: participant {sample.participant}&rsquo;s trial for
-              this photo, the one the image was generated from. Mains hum removed
-              {recording?.unit === "SD" && "; values in standard deviations (SD), as published"}.
-            </>
-          ) : (
-            <>
-              Each sample shows the participant&rsquo;s recorded trial from ImageNet-EEG, the one
-              its image was generated from.
-            </>
-          )}
-        </span>
-      </p>
     </figure>
   )
 }
