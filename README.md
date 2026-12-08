@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="web/public/og.jpg" alt="The poster's header: EEG Brain Signals to Images Using Stable Diffusion, by Khalid Al Dosari and Muhannad Alhumaidi, supervised by Dr. Alaa Eldeen Ahmed" width="100%">
+  <img src="web/public/og.jpg" alt="EEG Brain Signals to Images Using Stable Diffusion, by Khalid Al Dosari and Muhannad Alhumaidi, supervised by Dr. Alaa Eldeen Ahmed, beside four images the model generated from EEG" width="100%">
 </p>
 
 # Thaheen · ذهين

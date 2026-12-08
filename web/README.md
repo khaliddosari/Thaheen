@@ -35,9 +35,10 @@ machine.
   title band) and `report-qr.svg`, the full report's QR code with its quiet zone, for the
   printed poster. Both lines of the logo are Thmanyah Serif Display Black converted to
   outlines; the Arabic uses the font's `ss01` feature for the large swash ن.
-- `public/og.jpg`: the poster's header at 1200 x 600, shown in link previews: a screenshot of
-  the page's title band, laid out for the 2:1 frame. When it changes, bump the `?v=` on
-  `og:image` in `index.html` so WhatsApp and others fetch it again.
+- `public/og.jpg`: the link-preview image at 1200 x 600: the poster header's text and college
+  logo beside four of the demo's generated images, with EEG traces that turn into pixels on
+  their way to them. When it changes, bump the `?v=` on `og:image` in `index.html` so
+  WhatsApp and others fetch it again.
 - `public/Thaheen_Poster.pdf` and `public/Thaheen_Report.pdf`: the poster and the full
   report, linked from the card beside the pipeline (`REPORT_URL` and `POSTER_URL` in
   `src/content.ts`). The QR code on that card opens the report.
