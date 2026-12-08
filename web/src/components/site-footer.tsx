@@ -13,7 +13,7 @@ export function SiteFooter() {
         className="mx-auto flex w-full max-w-360 flex-wrap justify-center gap-2 px-3 py-5 sm:gap-3 sm:px-6"
       >
         {TEAM.map((member) => (
-          <li key={member.id}>
+          <li key={member.name}>
             <a
               href={member.linkedin}
               target="_blank"

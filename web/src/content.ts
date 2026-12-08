@@ -1,98 +1,118 @@
-// The text you are most likely to edit lives in this file.
-import type { BrandIcon } from "@/lib/brand-icons"
+// The page follows the printed poster word for word, section by section. Change the poster
+// and this file together, so the two never drift apart. "[1]" and "[2]" become links to the
+// references.
 
-export const PROJECT = {
-  name: "Thaheen",
-  arabicName: "ذهين",
-  attribution:
-    "Imam Mohammad bin Saud Islamic University, College of Computer and Information Sciences",
+export const POSTER = {
+  title: "EEG Brain Signals to Images Using Stable Diffusion",
+  /** Where the title breaks on wide screens, as on the poster. */
+  titleLines: ["EEG Brain Signals to Images", "Using Stable Diffusion"],
+  college: "College of Computer and Information Sciences",
+  university: "Imam Mohammad bin Saud Islamic University",
   supervisor: "Dr. Alaa Eldeen Ahmed",
-  tagline: "Turning brain signals back into pictures",
-  description:
-    "People looked at photos while their brain activity was recorded with EEG. Our model reads one of those recordings and generates a new image, trying to show what the person saw.",
 }
 
 export const TEAM = [
   {
     name: "Khalid Al Dosari",
-    id: "443018297",
     linkedin: "https://www.linkedin.com/in/khalid-al-dosari",
   },
   {
-    name: "Muhannad Alhumaidhi",
-    id: "444000432",
+    name: "Muhannad Alhumaidi",
     linkedin: "https://www.linkedin.com/in/muhannad-alhumaidhi-a617b4309",
   },
 ]
+
+/** The address the poster's QR code opens. */
+export const SITE_URL = "https://thaheen.khalid-ai.dev"
+
+/** The full report. The poster's report QR is still a placeholder; set this when it exists. */
+export const REPORT_URL: string | null = null
 
 /** Files in public/brand/. */
 export const brandUrl = (file: string) =>
   `${import.meta.env.BASE_URL}brand/${file}`
 
-// The "Built on" row of the first card.
-export const BUILT_ON = [
-  { kind: "Dataset", name: "ImageNet-EEG", source: "Spampinato et al., 2017" },
-  { kind: "Approach", name: "DreamDiffusion", source: "Bai et al., 2023" },
-  { kind: "Image model", name: "Stable Diffusion 1.5", source: "Rombach et al., 2022" },
+export const INTRODUCTION =
+  "When you look at something, your brain gives off tiny electrical signals that sensors on the scalp can record (EEG). Our model turns them into an image of it."
+
+export const PROBLEM =
+  "The best brain-to-image systems need a 128-sensor research cap. It costs tens of thousands of dollars, so it is found almost only in research labs and few people can use it."
+
+export const OBJECTIVES = [
+  "Rebuild DreamDiffusion [1], a leading brain-to-image model.",
+  "Retrain it to use far fewer sensors.",
+  "Test how often its images are right.",
 ]
 
-// Model A128 (our best of A128, B and C) on its best test participant: participant 2, all 163
-// held-out recordings, 50 sampling steps; from summary.csv. Both test participants together
-// (327 recordings) score 33.8%, 31.5% and 0.583, and participant 4 alone 32.0%, 29.3% and 0.577.
-// The 58 curated demo samples alone score 99.2%, 100% and 0.739.
-export const RESULTS = [
-  {
-    label: "50-way accuracy",
-    value: "35.5%",
-    percent: 35.5,
-    chance: 2,
-    note: "How often an image classifier matches the generated image to the real one among 50 object types.",
-  },
-  {
-    label: "40-class accuracy",
-    value: "33.7%",
-    percent: 33.7,
-    chance: 2.5,
-    note: "How often the classifier picks the right one of the dataset's 40 categories.",
-  },
-  {
-    label: "CLIP similarity",
-    value: "0.588",
-    note: "How close the generated and real images are in CLIP's feature space. Higher is closer.",
-  },
-]
+export const PIPELINE = {
+  steps: [
+    "EEG headset",
+    "Person wearing it",
+    "Brain signal",
+    "Our model",
+    "Generated image",
+  ],
+  /** The poster's example: a generated image from the demo samples. */
+  sample: "n02389026_3269_p2",
+  caption: "they viewed a horse",
+}
 
-export const RESULTS_CAVEAT =
-  "Scored on all 163 held-out test recordings of participant 2, one image each, not on the hand-picked examples above. Across both test participants (327 recordings) the scores are 33.8%, 31.5% and 0.583. Test recordings were never used in training; the photos themselves were seen in training, paired with other participants' recordings."
-
-// The tech stack card. Each `icon` names a mark in src/lib/brand-icons.ts.
-export const STACK: {
-  group: string
-  tools: { name: string; role: string; icon: BrandIcon }[]
-}[] = [
+export const DREAMDIFFUSION = [
   {
-    group: "Model",
-    tools: [
-      { name: "Python", role: "Language", icon: "python" },
-      { name: "PyTorch", role: "Training", icon: "pytorch" },
-      { name: "Hugging Face", role: "Diffusers", icon: "huggingface" },
-      { name: "NVIDIA", role: "RTX PRO 6000 GPU", icon: "nvidia" },
-      { name: "Google Colab", role: "Notebooks", icon: "googlecolab" },
-      { name: "NumPy", role: "Data and scoring", icon: "numpy" },
-    ],
+    title: "Learn brain signals",
+    subtitle: "Masked signal pre-training",
+    caption:
+      "Parts of many EEG recordings are hidden; the encoder learns to fill them in.",
   },
   {
-    group: "Website",
-    tools: [
-      { name: "React", role: "Interface", icon: "react" },
-      { name: "TypeScript", role: "Language", icon: "typescript" },
-      { name: "Vite", role: "Build", icon: "vite" },
-      { name: "Tailwind CSS", role: "Styling", icon: "tailwindcss" },
-      { name: "shadcn/ui", role: "Components", icon: "shadcnui" },
-      { name: "Cloudflare", role: "Hosting", icon: "cloudflare" },
-    ],
+    title: "Generate the image",
+    subtitle: "Fine-tuning with Stable Diffusion and CLIP",
+    caption:
+      "The encoder feeds two projections: one steers Stable Diffusion through cross-attention as it turns noise into an image; the other is matched to CLIP during training only.",
   },
 ]
 
-export const PRETRAINED =
-  "Stable Diffusion 1.5 draws the images. CLIP ViT-L/14 guides the EEG encoder during training and measures similarity, and a ViT-H/14 classifier is used only for scoring."
+export const METHODOLOGY =
+  "Like DreamDiffusion, we train on ImageNet-EEG [2], where 6 people viewed 2,000 photos of 40 objects. We then retrain using only 20 of its 128 sensors."
+
+// 50-way top-1 accuracy, from the summary.csv files of the generated-image archives:
+// 35.5% is model A128 (all 128 channels) on participant 2's 163 test recordings; 14.6% is
+// model B (20 posterior channels) on both test participants' 327 recordings. For the same
+// 327 recordings A128 scores 33.8%; for participant 2 alone B scores 17.3%.
+export const RESULTS = {
+  legend: { ours: "Ours", theirs: "DreamDiffusion, comparable setup" },
+  headline: [
+    { who: "Ours", value: 35.5 },
+    { who: "DreamDiffusion", value: 32.3 },
+  ],
+  groups: [
+    {
+      label: "128 sensors accuracy",
+      rows: [
+        { who: "Ours", value: 35.5 },
+        { who: "DreamDiffusion", value: 32.3 },
+      ],
+    },
+    {
+      label: "20 sensors",
+      rows: [
+        { who: "Ours", value: 14.6 },
+        { who: "DreamDiffusion", value: null },
+      ],
+    },
+  ],
+  notReported: "Not reported",
+  /** 1 in 50: the chance of picking the right photo out of 50 by guessing. */
+  guessing: { who: "Guessing", value: 2 },
+}
+
+export const CONCLUSION =
+  "We cut the sensors by 84%, from 128 to 20, yet the images stayed almost as close to the real photos: their similarity fell only 5%. With all 128 sensors, our model reaches 35.5% accuracy, nearly 18 times better than guessing."
+
+export const FUTURE_WORK =
+  "Our next objective is to raise the 20-sensor accuracy, then test the model on a real low-cost headset and on new people without retraining."
+
+export const REFERENCES = [
+  "Y. Bai et al., “DreamDiffusion: Generating high-quality images from brain EEG signals,” arXiv:2306.16934, 2023.",
+  "C. Spampinato et al., “Deep learning human mind for automated visual classification,” in Proc. CVPR, 2017.",
+]

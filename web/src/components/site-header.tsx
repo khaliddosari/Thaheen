@@ -2,10 +2,10 @@ import { useEffect, useState } from "react"
 
 const NAV = [
   { id: "overview", label: "Overview", short: "Home" },
+  { id: "demo", label: "Live demo", short: "Demo" },
   { id: "method", label: "How it works", short: "Method" },
-  { id: "demo", label: "Demo", short: "Demo" },
   { id: "results", label: "Results", short: "Results" },
-  { id: "stack", label: "Tech stack", short: "Stack" },
+  { id: "conclusion", label: "Conclusion", short: "Recap" },
 ]
 const IDS = NAV.map((item) => item.id)
 
