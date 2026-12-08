@@ -36,7 +36,7 @@ machine.
   printed poster. Both lines of the logo are Thmanyah Serif Display Black converted to
   outlines; the Arabic uses the font's `ss01` feature for the large swash ن.
 - `public/og.jpg`: the link-preview image at 1200 x 600: EEG signals from the whole left edge
-  funnel into a network, and one of the demo's generated images (the daisy) emerges from
+  funnel into a network, and a graphic (a pixel sun setting over mountains) emerges from
   diffusion noise across the right; the poster header's text is centred over it, with the
   college logo top right. When it changes, bump the `?v=` on `og:image` in `index.html` so
   WhatsApp and others fetch it again.

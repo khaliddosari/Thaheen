@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="web/public/og.jpg" alt="EEG Brain Signals to Images Using Stable Diffusion, by Khalid Al Dosari and Muhannad Alhumaidi, supervised by Dr. Alaa Eldeen Ahmed, over EEG signals flowing through a network into an image the model generated" width="100%">
+  <img src="web/public/og.jpg" alt="EEG Brain Signals to Images Using Stable Diffusion, by Khalid Al Dosari and Muhannad Alhumaidi, supervised by Dr. Alaa Eldeen Ahmed, over EEG signals flowing through a network into an image that emerges from noise" width="100%">
 </p>
 
 # Thaheen · ذهين
